@@ -212,7 +212,7 @@ git clone YOUR_REPOSITORY_URL
 **2. Navigate to the project**
 
 ```bash
-cd the-pizza-maker-replica
+cd Brainbean_pizzamaker
 ```
 
 **3. Install dependencies**
