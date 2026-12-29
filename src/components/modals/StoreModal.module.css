@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Choose-your-store modal + full screen switching loader
+   ========================================================================== */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.75);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--t-base) ease, visibility var(--t-base) ease;
+}
+
+.overlayOpen {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 460px;
+  border-radius: var(--r-lg);
+  background: var(--c-white);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  transform: scale(0.92) translateY(15px);
+  transition: transform var(--t-base) var(--ease-spring);
+}
+
+.overlayOpen .dialog {
+  transform: scale(1) translateY(0);
+}
+
+.header {
+  padding: 24px 20px 18px;
+  background: linear-gradient(135deg, #b80818 0%, #850410 100%);
+  color: var(--c-white);
+  text-align: center;
+}
+
+.modalLogo {
+  height: 80px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto 10px;
+  object-fit: contain;
+}
+
+.title {
+  margin-bottom: 6px;
+  color: var(--c-white);
+  font-family: var(--f-nav);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--f-nav);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  background: var(--c-white);
+}
+
+.label {
+  color: #374151;
+  font-family: var(--f-nav);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  background: var(--c-white);
+  text-align: left;
+  transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease,
+    transform var(--t-fast) ease, box-shadow var(--t-fast) ease;
+}
+
+.card:hover {
+  border-color: var(--c-red-deep);
+  background: #fffafa;
+  box-shadow: 0 4px 12px rgba(184, 8, 24, 0.08);
+  transform: translateY(-1px);
+}
+
+.cardActive {
+  border-color: var(--c-red-deep);
+  background: linear-gradient(135deg, #fff8f8 0%, #ffffff 100%);
+  box-shadow: 0 4px 12px rgba(184, 8, 24, 0.12);
+}
+
+.cardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #f3f4f6;
+  color: #6b7280;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
+}
+
+.card:hover .cardIcon,
+.cardActive .cardIcon {
+  background: var(--c-red-deep);
+  color: var(--c-white);
+}
+
+.cardInfo {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.cardTitle {
+  color: #111827;
+  font-family: var(--f-nav);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.cardDesc {
+  overflow: hidden;
+  margin-top: 2px;
+  color: #6b7280;
+  font-family: var(--f-nav);
+  font-size: 11.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cardPhone {
+  color: var(--c-primary);
+  font-weight: 700;
+}
+
+.cardCheck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 2px solid #d1d5db;
+  border-radius: 50%;
+  color: transparent;
+  transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease,
+    color var(--t-fast) ease;
+}
+
+.cardActive .cardCheck {
+  border-color: var(--c-red-deep);
+  background: var(--c-red-deep);
+  color: var(--c-white);
+}
+
+.continue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+  margin-top: 4px;
+  border-radius: var(--r-md);
+  background: var(--c-red-deep);
+  box-shadow: 0 4px 14px rgba(184, 8, 24, 0.3);
+  color: var(--c-white);
+  font-family: var(--f-nav);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.continue:hover {
+  background: #850410;
+  box-shadow: 0 6px 18px rgba(184, 8, 24, 0.4);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------- loader --------------------------------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.loaderActive {
+  display: flex;
+}
+
+.spinner {
+  width: 45px;
+  height: 45px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--c-primary-bright);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* -------------------------------- breakpoints ----------------------------- */
+@media (max-width: 768px) {
+  .overlay {
+    padding: 12px;
+  }
+
+  .dialog {
+    max-width: 420px;
+    width: 96%;
+  }
+
+  .header {
+    padding: 18px 16px 14px;
+  }
+
+  .modalLogo {
+    height: 70px;
+    margin-bottom: 6px;
+  }
+
+  .title {
+    margin-bottom: 3px;
+    font-size: 17px;
+  }
+
+  .subtitle {
+    font-size: 11.5px;
+  }
+
+  .body {
+    padding: 16px 14px;
+  }
+
+  .card {
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .cardIcon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cardTitle {
+    font-size: 14px;
+  }
+
+  .cardDesc {
+    font-size: 10.5px;
+  }
+
+  .continue {
+    height: 46px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 375px) {
+  .header {
+    padding: 16px 12px 10px;
+  }
+
+  .modalLogo {
+    height: 60px;
+  }
+
+  .title {
+    font-size: 15px;
+  }
+
+  .subtitle {
+    font-size: 10.5px;
+  }
+
+  .continue {
+    height: 44px;
+    font-size: 13px;
+  }
+}

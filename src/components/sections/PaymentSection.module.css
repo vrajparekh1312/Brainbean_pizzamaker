@@ -1,0 +1,296 @@
+.section {
+  padding: 88px 0;
+  background: var(--c-body-dark);
+  color: var(--c-white);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--w-container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 44px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--c-gold);
+  font-family: var(--f-nav);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.title {
+  color: var(--c-white);
+  font-family: var(--f-heading);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin-top: 10px;
+  color: var(--c-muted);
+  font-size: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.methodsCol {
+  display: grid;
+  gap: 20px;
+}
+
+.toggleGroup {
+  display: grid;
+  gap: 8px;
+}
+
+.groupLabel {
+  color: var(--c-muted);
+  font-family: var(--f-nav);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pillRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pillBtn {
+  padding: 11px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--c-line-dark);
+  background: var(--c-surface);
+  color: var(--c-muted);
+  font-family: var(--f-nav);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--t-fast) ease, color var(--t-fast) ease,
+    background-color var(--t-fast) ease;
+}
+
+.pillBtnActive {
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+  color: var(--c-white);
+}
+
+.methodsList {
+  display: grid;
+  gap: 12px;
+}
+
+.methodCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-line-dark);
+  background: var(--c-surface);
+  color: var(--c-white);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease;
+}
+
+.methodCardActive {
+  border-color: var(--c-gold);
+  background: var(--c-surface-2);
+}
+
+.methodIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-md);
+  background: rgba(255, 200, 69, 0.14);
+  color: var(--c-gold);
+  flex-shrink: 0;
+}
+
+.methodText {
+  display: grid;
+  gap: 2px;
+}
+
+.methodText strong {
+  font-family: var(--f-heading);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.methodText small {
+  color: var(--c-muted);
+  font-size: 0.82rem;
+}
+
+.trustRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: var(--c-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.trustRow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trustRow svg {
+  color: var(--c-gold);
+}
+
+.formCard {
+  padding: 32px;
+  border-radius: var(--r-xl);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line-dark);
+  box-shadow: var(--sh-card);
+}
+
+.formTitle {
+  margin-bottom: 20px;
+  color: var(--c-white);
+  font-family: var(--f-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field span {
+  color: var(--c-muted);
+  font-family: var(--f-nav);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--c-line-dark);
+  border-radius: var(--r-md);
+  background: var(--c-surface-2);
+  color: var(--c-white);
+  font-family: var(--f-body);
+  font-size: 0.95rem;
+}
+
+.field input:focus {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 1px;
+}
+
+.submitBtn {
+  margin-top: 6px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--c-primary);
+  color: var(--c-white);
+  font-family: var(--f-nav);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--t-fast) ease;
+}
+
+.submitBtn:hover {
+  background: var(--c-primary-hover);
+}
+
+.successBox {
+  text-align: center;
+  padding: 28px 12px;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+
+.successBox svg {
+  color: var(--c-gold);
+}
+
+.successBox h3 {
+  color: var(--c-white);
+  font-family: var(--f-heading);
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.successBox p {
+  color: var(--c-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.resetBtn {
+  margin-top: 6px;
+  padding: 10px 22px;
+  border: 1px solid var(--c-gold);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--c-gold);
+  font-family: var(--f-nav);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .formCard {
+    padding: 24px 20px;
+  }
+}

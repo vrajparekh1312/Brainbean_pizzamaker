@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Footer — #07080a, 4 columns, 70/30 padding
+   ========================================================================== */
+
+.footer {
+  padding: 70px 0 30px;
+  border-top: 1px solid var(--c-line-dark);
+  background: var(--c-footer);
+  color: var(--c-muted);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--w-container);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+.brandLogo {
+  height: 72px;
+  width: auto;
+  margin-bottom: 20px;
+}
+
+.brandText {
+  color: var(--c-muted);
+  font-family: var(--f-body);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  color: var(--c-primary);
+  font-family: var(--f-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: color var(--t-fast) ease;
+}
+
+.mail:hover {
+  color: var(--c-white);
+}
+
+.heading {
+  margin-bottom: 20px;
+  color: var(--c-white);
+  font-family: var(--f-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 40px;
+}
+
+.links li {
+  margin-bottom: 12px;
+}
+
+.links a {
+  color: var(--c-muted);
+  font-family: var(--f-body);
+  font-size: 0.95rem;
+  transition: color var(--t-fast) ease;
+}
+
+.links a:hover {
+  color: var(--c-primary);
+}
+
+.item {
+  margin-bottom: 18px;
+}
+
+.itemName {
+  color: var(--c-white);
+  font-family: var(--f-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.itemAddress {
+  margin-top: 3px;
+  color: var(--c-muted);
+  font-family: var(--f-body);
+  font-size: 0.85rem;
+  line-height: 28px;
+}
+
+.itemPhone {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  line-height: 30px;
+  color: var(--c-primary);
+  font-family: var(--f-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: color var(--t-fast) ease;
+}
+
+.itemPhone:hover {
+  color: var(--c-white);
+}
+
+.itemInsta,
+.itemFacebook {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  line-height: 29px;
+  font-family: var(--f-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: color var(--t-fast) ease, transform var(--t-fast) ease;
+}
+
+.itemInsta {
+  color: var(--c-instagram);
+}
+
+.itemFacebook {
+  color: var(--c-facebook);
+}
+
+.itemInsta:hover,
+.itemFacebook:hover {
+  color: var(--c-white);
+  transform: translateX(2px);
+}
+
+.bottom {
+  padding-top: 24px;
+  border-top: 1px solid var(--c-line-dark);
+  color: var(--c-muted);
+  font-family: var(--f-body);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* -------------------------------- breakpoints ----------------------------- */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 550px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

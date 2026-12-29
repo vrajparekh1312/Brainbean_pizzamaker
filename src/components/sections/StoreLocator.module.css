@@ -1,0 +1,229 @@
+/* ==========================================================================
+   Choose your nearest store — 1200px container, two 584px cards
+   ========================================================================== */
+
+.section {
+  padding: 100px 0;
+  background: var(--c-white);
+  color: var(--c-ink);
+}
+
+.inner {
+  width: 100%;
+  max-width: 1250px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.head {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  line-height: 28px;
+  color: var(--c-primary);
+  font-family: var(--f-heading);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--c-ink);
+  font-family: var(--f-heading);
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 50px;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  background: var(--c-white);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.imageWrap {
+  height: 240px;
+  overflow: hidden;
+}
+
+.imageWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 28px;
+}
+
+.cardTitle {
+  margin-bottom: 14px;
+  color: var(--c-ink);
+  font-family: var(--f-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.infoRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: var(--c-muted-2);
+  font-family: var(--f-body);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.infoRow svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--c-primary);
+}
+
+.phone {
+  margin-bottom: 16px;
+  color: var(--c-primary);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.areas {
+  margin-bottom: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.areasHeading {
+  margin-bottom: 10px;
+  color: var(--c-ink);
+  font-family: var(--f-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.areasList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.areaChip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--c-cream-soft);
+  color: var(--c-ink);
+  font-family: var(--f-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
+}
+
+.areaChip:hover {
+  background: var(--c-primary);
+  color: var(--c-white);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.btnSolid,
+.btnOutline {
+  flex: 1;
+  padding: 11px 8px;
+  border-radius: 8px;
+  font-family: var(--f-body);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease,
+    color var(--t-fast) ease;
+}
+
+.btnSolid {
+  border: 1px solid var(--c-primary);
+  background: var(--c-primary);
+  color: var(--c-white);
+}
+
+.btnSolid:hover {
+  border-color: var(--c-primary-hover);
+  background: var(--c-primary-hover);
+}
+
+.btnOutline {
+  border: 1.5px solid var(--c-primary);
+  background: transparent;
+  color: var(--c-primary);
+}
+
+.btnOutline:hover {
+  background: var(--c-primary);
+  color: var(--c-white);
+}
+
+/* -------------------------------- breakpoints ----------------------------- */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .inner {
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .title {
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+
+  .inner {
+    padding-inline: var(--gutter);
+  }
+
+  .body {
+    padding: 22px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column;
+  }
+}

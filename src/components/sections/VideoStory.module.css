@@ -1,0 +1,102 @@
+/* ==========================================================================
+   "The Pizza Maker since 2013" — script eyebrow, split heading, 1000px video
+   ========================================================================== */
+
+.section {
+  /* live: 50px section padding + 10px Elementor column gap top/bottom */
+  padding: 60px 0 10px;
+  background: var(--c-white);
+}
+
+.inner {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 15px;
+}
+
+.head {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.script {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--c-script);
+  font-family: var(--f-script);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+.title {
+  margin-bottom: 12px;
+  color: #111;
+  font-family: var(--f-nav);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+}
+
+.title span {
+  color: var(--c-red-video);
+}
+
+.desc {
+  max-width: 600px;
+  margin-inline: auto;
+  color: var(--c-muted-2);
+  font-family: var(--f-nav);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.frameWrap {
+  display: flex;
+  justify-content: center;
+}
+
+.frame {
+  width: 80%;
+  max-width: 1000px;
+  background: #000;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* -------------------------------- breakpoints ----------------------------- */
+@media (max-width: 768px) {
+  .section {
+    padding: 90px 0 50px;
+  }
+
+  .inner {
+    padding-inline: 10px;
+  }
+
+  .head {
+    padding-inline: 15px;
+  }
+
+  .frameWrap {
+    margin-top: 10px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .script {
+    font-size: 22px;
+  }
+}

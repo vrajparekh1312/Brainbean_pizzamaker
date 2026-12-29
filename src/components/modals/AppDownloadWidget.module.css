@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Floating download-app widget (pill + QR popup)
+   ========================================================================== */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(0, 0, 0, 0.65);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--t-base) ease, visibility var(--t-base) ease;
+}
+
+.backdropActive {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.popup {
+  position: fixed;
+  bottom: 80px;
+  left: 20px;
+  z-index: 1110;
+  width: 280px;
+  max-width: calc(100vw - 28px);
+  padding: 18px 14px 14px;
+  border: 3px solid var(--c-gold);
+  border-radius: var(--r-2xl);
+  background: var(--c-white);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 20px rgba(255, 200, 69, 0.2);
+  font-family: var(--f-ui);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(18px) scale(0.92);
+  transform-origin: bottom left;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-spring), visibility 0.25s ease;
+}
+
+.popupOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.title {
+  margin-bottom: 3px;
+  color: #111827;
+  font-family: var(--f-review);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+
+.subtitle {
+  margin-bottom: 12px;
+  color: #6b7280;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.qrWrap {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 8px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: var(--r-lg);
+  background: var(--c-white);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.qr {
+  width: 125px;
+  height: 125px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 12px;
+  color: #d97706;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 12px 0 10px;
+  text-align: center;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.divider span {
+  padding: 0 6px;
+  color: #9ca3af;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.stores {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.storeImage {
+  width: 100%;
+  max-width: 160px;
+  height: auto;
+  border-radius: 6px;
+  transition: transform var(--t-fast) ease;
+}
+
+.stores a:hover .storeImage {
+  transform: translateY(-2px);
+}
+
+/* --------------------------------- trigger -------------------------------- */
+.trigger {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 1120;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 2px solid var(--c-gold);
+  border-radius: 50px;
+  background: linear-gradient(135deg, #e51d2e 0%, #c00a1a 100%);
+  box-shadow: 0 8px 22px rgba(229, 29, 46, 0.45), 0 0 15px rgba(255, 200, 69, 0.35);
+  color: var(--c-white);
+  font-family: var(--f-review);
+  transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.trigger:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.triggerLabel {
+  color: var(--c-white);
+  font-family: var(--f-review);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 24px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* -------------------------------- breakpoints ----------------------------- */
+@media (max-width: 480px) {
+  .popup {
+    bottom: 68px;
+    left: 12px;
+    width: 260px;
+    max-width: calc(100vw - 24px);
+    padding: 14px 10px 12px;
+    border-radius: 20px;
+  }
+
+  .title {
+    font-size: 15px;
+  }
+
+  .subtitle {
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+
+  .qr {
+    width: 110px;
+    height: 110px;
+  }
+
+  .hint {
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+
+  .storeImage {
+    max-width: 145px;
+  }
+
+  .trigger {
+    bottom: 12px;
+    left: 12px;
+    padding: 8px 15px;
+  }
+
+  .triggerLabel {
+    font-size: 11.5px;
+  }
+}

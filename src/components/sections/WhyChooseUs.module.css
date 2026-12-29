@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Why customers choose us — cream band, 4 white cards
+   ========================================================================== */
+
+.section {
+  padding: 80px 0;
+  background: var(--c-cream);
+  color: var(--c-ink);
+}
+
+.head {
+  margin-bottom: 44px;
+  text-align: center;
+}
+
+.subtitle {
+  margin-bottom: 8px;
+  color: var(--c-primary);
+  font-family: var(--f-heading);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--c-ink);
+  font-family: var(--f-heading);
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px 24px;
+  border: 1px solid var(--c-line-light);
+  border-radius: var(--r-lg);
+  background: var(--c-white);
+  box-shadow: var(--sh-card);
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out),
+    border-color var(--t-base) ease;
+}
+
+.card:hover {
+  border-color: rgba(227, 24, 55, 0.4);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(227, 24, 55, 0.25);
+  border-radius: 14px;
+  background: rgba(227, 24, 55, 0.12);
+  color: var(--c-primary);
+  transition: background-color var(--t-base) ease, color var(--t-base) ease,
+    border-color var(--t-base) ease;
+}
+
+.card:hover .iconWrap {
+  border-color: var(--c-primary);
+  background: var(--c-primary);
+  color: var(--c-white);
+}
+
+.cardTitle {
+  margin-bottom: 10px;
+  color: var(--c-ink);
+  font-family: var(--f-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.cardDesc {
+  color: var(--c-muted-2);
+  font-family: var(--f-body);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+/* -------------------------------- breakpoints ----------------------------- */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 50px 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+}

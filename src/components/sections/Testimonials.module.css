@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Testimonials — full-bleed infinite marquee, 360px cream cards
+   ========================================================================== */
+
+.section {
+  /* live: 50/60 padding + 60px Elementor column gap above and below the track */
+  padding: 110px 0 120px;
+  background: var(--c-white);
+  color: var(--c-ink);
+  overflow: hidden;
+}
+
+.head {
+  margin-bottom: 45px;
+  padding-inline: 20px;
+  text-align: center;
+}
+
+.script {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--c-script);
+  font-family: var(--f-script);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+.title {
+  margin-bottom: 12px;
+  color: #111;
+  font-family: var(--f-nav);
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 50px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.divider {
+  width: 60px;
+  height: 4px;
+  margin-inline: auto;
+  border-radius: 2px;
+  background-color: var(--c-red-menu);
+}
+
+/* --------------------------------- marquee -------------------------------- */
+.marquee {
+  width: 100%;
+  padding: 10px 0 25px;
+  overflow: hidden;
+  position: relative;
+}
+
+.track {
+  display: flex;
+  gap: 30px;
+  width: max-content;
+  animation: smoothMarquee 35s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes smoothMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ---------------------------------- cards --------------------------------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+  width: 360px;
+  padding: 24px;
+  border: 1px solid var(--c-cream-border);
+  border-radius: var(--r-lg);
+  background-color: var(--c-cream-card);
+  box-shadow: var(--sh-card-soft);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarFallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background-color: var(--c-red-menu);
+  color: var(--c-white);
+  font-family: var(--f-review);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.user {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  color: #111;
+  font-family: var(--f-review);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  margin-top: 4px;
+  color: var(--c-star);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.text {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--c-muted-3);
+  font-family: var(--f-review);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.textOpen {
+  display: block;
+  overflow: visible;
+}
+
+.readMore,
+.readMoreStatic {
+  padding-top: 6px;
+  color: var(--c-red-menu);
+  font-family: var(--f-review);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 1px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.readMore:hover {
+  text-decoration: underline;
+}
+
+.ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #e0d7cb;
+  color: var(--c-muted-3);
+  font-family: var(--f-review);
+  font-size: 0.8rem;
+}
+
+.ratings strong {
+  color: var(--c-red-menu);
+}
+
+/* -------------------------------- breakpoints ----------------------------- */
+@media (max-width: 767px) {
+  .card {
+    width: 290px;
+  }
+}

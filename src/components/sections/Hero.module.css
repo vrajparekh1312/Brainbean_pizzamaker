@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Hero — 600px min-height, 90px vertical padding, photo anchored right with a
+   left-to-right darkening gradient
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 600px;
+  padding: 90px 0;
+  background: var(--c-body-dark);
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: linear-gradient(
+      90deg,
+      #0d0e11 0%,
+      rgba(13, 14, 17, 0.95) 40%,
+      rgba(13, 14, 17, 0.6) 65%,
+      rgba(13, 14, 17, 0.15) 100%
+    ),
+    url('/images/hero.webp');
+  background-position: center right;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--w-container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.inner {
+  max-width: 640px;
+}
+
+.lead {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--c-accent);
+  font-family: var(--f-script);
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.title {
+  margin-bottom: 16px;
+  color: var(--c-white);
+  font-family: var(--f-heading);
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 0.95;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.title span {
+  display: inline-block;
+  color: var(--c-primary);
+}
+
+.paragraph {
+  margin-bottom: 32px;
+  color: var(--c-muted);
+  font-family: var(--f-body);
+  font-size: 1.2rem;
+  line-height: 28px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.btnPrimary,
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: var(--f-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease,
+    color var(--t-fast) ease, transform var(--t-fast) ease;
+}
+
+.btnPrimary {
+  background: var(--c-primary);
+  color: var(--c-white);
+}
+
+.btnPrimary:hover {
+  background: var(--c-primary-hover);
+  transform: translateY(-2px);
+}
+
+.btnOutline {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: var(--c-white);
+}
+
+.btnOutline:hover {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+
+/* -------------------------------- breakpoints ----------------------------- */
+@media (max-width: 992px) {
+  .title {
+    font-size: 3.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding: 60px 0;
+  }
+
+  .title {
+    font-size: 3.2rem;
+    line-height: 1.02;
+  }
+
+  .lead {
+    font-size: 1.1rem;
+  }
+
+  .paragraph {
+    margin-bottom: 24px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 2.75rem;
+    line-height: 1.05;
+  }
+
+  .actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .actions a {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .title {
+    font-size: 2.35rem;
+  }
+}

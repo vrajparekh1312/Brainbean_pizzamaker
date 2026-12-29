@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Design tokens — extracted & measured from the reference PDF
+   (1536px capture @1.25 DPR, all values converted to CSS px)
+   ========================================================================== */
+
+:root {
+  /* ---------- Colour ---------- */
+  --c-ink: #1e2129;
+  --c-ink-strong: #111827;
+  --c-body-dark: #0d0e11;
+  --c-header: #0b0c10;
+  --c-footer: #07080a;
+  --c-surface: #16181d;
+  --c-surface-2: #1e242d;
+
+  --c-primary: #e31837;
+  --c-primary-hover: #c8102e;
+  --c-primary-bright: #ff1a43;
+  --c-red-deep: #b80818;
+  --c-red-menu: #b32629;
+  --c-red-video: #e31c25;
+
+  --c-gold: #ffc845;
+  --c-accent: #ffb703;
+  --c-script: #e28a2b;
+  --c-star: #df9e12;
+
+  --c-cream: #f9f6ef;
+  --c-cream-card: #fcf8f3;
+  --c-cream-border: #eae3d9;
+  --c-cream-soft: #f0ebe1;
+
+  --c-muted: #9aa0a6;
+  --c-muted-2: #555d68;
+  --c-muted-3: #777777;
+  --c-white: #ffffff;
+
+  --c-instagram: #ff5470;
+  --c-facebook: #1877f2;
+
+  --c-line-light: rgba(0, 0, 0, 0.08);
+  --c-line-dark: rgba(255, 255, 255, 0.1);
+
+  /* ---------- Typography ---------- */
+  --f-heading: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-nav: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-body: 'Quicksand', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-review: 'Arimo', 'Helvetica Neue', Arial, sans-serif;
+  --f-script: 'Caveat', 'Brush Script MT', cursive;
+  --f-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* ---------- Layout ---------- */
+  --w-header: 1440px;
+  --w-container: 1280px;
+  --w-container-md: 1232px; /* measured content width of why-us / footer */
+  --w-container-sm: 1200px; /* measured content width of store locator */
+  --gutter: 24px;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-2xl: 24px;
+  --r-pill: 999px;
+
+  --sh-bento: 6px 6px 0 var(--c-red-deep);
+  --sh-bento-hover: 9px 9px 0 var(--c-ink-strong);
+  --sh-card: 0 10px 30px rgba(0, 0, 0, 0.06);
+  --sh-card-soft: 0 4px 15px rgba(0, 0, 0, 0.05);
+  --sh-header: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --sh-cta: 0 4px 15px rgba(229, 25, 55, 0.4);
+
+  --z-header: 900;
+  --z-widget: 1200;
+  --z-backdrop: 1300;
+  --z-modal: 1400;
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --t-fast: 0.2s;
+  --t-base: 0.3s;
+  --t-slow: 0.5s;
+}
+
+/* Responsive token overrides -------------------------------------------------- */
+@media (max-width: 1024px) {
+  :root {
+    --gutter: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --gutter: 18px;
+  }
+}

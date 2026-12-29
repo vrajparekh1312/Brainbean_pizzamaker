@@ -1,0 +1,247 @@
+.section {
+  padding: 88px 0;
+  background: var(--c-white);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--w-container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--c-primary);
+  font-family: var(--f-nav);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.title {
+  color: var(--c-ink-strong);
+  font-family: var(--f-heading);
+  font-size: clamp(2rem, 3.4vw, 2.65rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin-top: 12px;
+  color: var(--c-muted-2);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.packages {
+  margin-top: 28px;
+  display: grid;
+  gap: 16px;
+}
+
+.pkgCard {
+  padding: 20px 22px;
+  border-radius: var(--r-lg);
+  background: var(--c-cream-card);
+  border: 1px solid var(--c-cream-border);
+}
+
+.pkgTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pkgTitle {
+  color: var(--c-ink-strong);
+  font-family: var(--f-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.pkgGuests {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  color: var(--c-muted-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pkgPrice {
+  color: var(--c-primary);
+  font-family: var(--f-nav);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pkgList {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.pkgList li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--c-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.pkgList svg {
+  color: var(--c-script);
+}
+
+.formWrap {
+  padding: 32px;
+  border-radius: var(--r-xl);
+  background: var(--c-ink-strong);
+  color: var(--c-white);
+  box-shadow: var(--sh-card);
+}
+
+.formTitle {
+  margin-bottom: 20px;
+  color: var(--c-white);
+  font-family: var(--f-heading);
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field span {
+  color: var(--c-muted);
+  font-family: var(--f-nav);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--c-line-dark);
+  border-radius: var(--r-md);
+  background: var(--c-surface-2);
+  color: var(--c-white);
+  font-family: var(--f-body);
+  font-size: 0.95rem;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 1px;
+}
+
+.submitBtn {
+  margin-top: 6px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--c-primary);
+  color: var(--c-white);
+  font-family: var(--f-nav);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--t-fast) ease;
+}
+
+.submitBtn:hover {
+  background: var(--c-primary-hover);
+}
+
+.successBox {
+  text-align: center;
+  padding: 28px 12px;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+
+.successBox svg {
+  color: var(--c-gold);
+}
+
+.successBox h3 {
+  color: var(--c-white);
+  font-family: var(--f-heading);
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.successBox p {
+  color: var(--c-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.resetBtn {
+  margin-top: 8px;
+  padding: 10px 20px;
+  border: 1px solid var(--c-gold);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--c-gold);
+  font-family: var(--f-nav);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .pkgTop {
+    flex-wrap: wrap;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .formWrap {
+    padding: 24px 20px;
+  }
+}
