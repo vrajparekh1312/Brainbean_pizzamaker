@@ -17,8 +17,8 @@ The implementation was built from scratch without page builders or copied websit
 ### Live Preview
 
 - **Original Website:** https://thepizzamaker.com.au/
-- **Live Demo:** [Add your deployed Vercel URL]
-- **Source Code:** [GitHub Repository URL]
+- **Live Demo:** [(https://brainbean-pizzamaker.vercel.app/)]
+- **Source Code:** [https://github.com/vrajparekh1312/Brainbean_pizzamaker]
 
 ---
 
