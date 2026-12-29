@@ -297,11 +297,11 @@ This is an independent, unofficial recreation and is not affiliated with or endo
 
 **Vraj Parekh**
 
-Computer Engineering Student | Frontend Developer
+Computer Engineering Student | Aspiring MERN Stack Develope
 
 - Portfolio: https://vrajparekh.tech/
 - GitHub: https://github.com/vrajparekh1312
-- LinkedIn: [Add your LinkedIn profile URL]
+- LinkedIn: [https://www.linkedin.com/in/vraj-parekh-7b801b30b/]
 
 ---
 
